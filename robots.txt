@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /config.php
+Disallow: /process-*.php
+Sitemap: https://www.mascarauto.com.tr/sitemap.xml
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /

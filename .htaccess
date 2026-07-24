@@ -1,0 +1,179 @@
+# ==========================================================================
+# MAS-CAR AUTO — Root .htaccess
+# Critical security hardening, performance, and URL rewriting rules
+# ==========================================================================
+
+# ---- Mod Rewrite ----
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
+
+# ---- Directory Indexing Disabled ----
+Options -Indexes
+
+# ---- Force HTTPS (uncomment the block below when SSL is active) ----
+# <IfModule mod_rewrite.c>
+#     RewriteCond %{HTTPS} !=on
+#     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# ==========================================================================
+# SECURITY HEADERS
+# ==========================================================================
+
+# Prevent clickjacking — only allow same-origin framing
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Frame-Options "SAMEORIGIN" env=!https
+</IfModule>
+
+# XSS Protection (legacy browsers still benefit; 1=block, mode=block)
+<IfModule mod_headers.c>
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# HSTS — enforce HTTPS for 1 year (31536000 seconds), include subdomains
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=!https
+</IfModule>
+
+# Content Security Policy — prevent JS skimmer / hijack / injection attacks
+<IfModule mod_headers.c>
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' cdn.jsdelivr.net fonts.googleapis.com; font-src 'self' cdn.jsdelivr.net fonts.gstatic.com; img-src 'self' data:; frame-src google.com maps.google.com; connect-src 'self' wa.me; object-src 'none'; base-uri 'self'; form-action 'self';"
+</IfModule>
+
+# Referrer Policy
+<IfModule mod_headers.c>
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ==========================================================================
+# BAD BOT / USER-AGENT BLOCKING
+# ==========================================================================
+
+<IfModule mod_rewrite.c>
+    RewriteCond %{HTTP_USER_AGENT} (sqlmap|nikto|nmap|masscan|zgrab|gobuster|dirbuster|wp-scan|shellshock) [NC,OR]
+    RewriteCond %{HTTP_USER_AGENT} (malicious|malware|bot\b|crawl|scraper|spider|harvest|miner|grabber|sucker|stripper|ripper) [NC,OR]
+    RewriteCond %{HTTP_USER_AGENT} "(?:\/(?:\d|[1-9]\d|1\d\d|2[0-4]\d|25[0-5])\.){3}(?:\d|[1-9]\d|1\d\d|2[0-4]\d|25[0-5])" [NC,OR]
+    RewriteCond %{HTTP_USER_AGENT} "libwww-perl|lwp-trivial|wget|curl|python-requests|httpclient|java\/" [NC]
+    RewriteRule .* - [F,L]
+</IfModule>
+
+# ==========================================================================
+# RATE LIMITING
+# ==========================================================================
+
+# Requires mod_ratelimit or mod_reqtimeout (Apache 2.4+)
+<IfModule mod_ratelimit.c>
+    SetOutputFilter RATE_LIMIT
+    LimitRate 20
+</IfModule>
+
+<IfModule mod_reqtimeout.c>
+    RequestReadTimeout header=20-40,MinRate=500 body=20,MinRate=500
+</IfModule>
+
+# ==========================================================================
+# BROWSER CACHING
+# ==========================================================================
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+
+    # Images — cache for 1 year
+    ExpiresByType image/jpeg       "access plus 1 year"
+    ExpiresByType image/png        "access plus 1 year"
+    ExpiresByType image/webp       "access plus 1 year"
+    ExpiresByType image/gif        "access plus 1 year"
+    ExpiresByType image/svg+xml    "access plus 1 year"
+    ExpiresByType image/x-icon      "access plus 1 year"
+    ExpiresByType image/avif       "access plus 1 year"
+
+    # CSS / JavaScript — cache for 1 month
+    ExpiresByType text/css         "access plus 1 month"
+    ExpiresByType application/javascript  "access plus 1 month"
+    ExpiresByType text/javascript   "access plus 1 month"
+
+    # HTML — cache for 1 hour
+    ExpiresByType text/html        "access plus 1 hour"
+
+    # Fallback — 1 day
+    ExpiresDefault                 "access plus 1 day"
+</IfModule>
+
+# ETags — disable for better caching (If-Modified-Since is enough)
+<IfModule mod_headers.c>
+    Header unset ETag
+</IfModule>
+FileETag None
+
+# ==========================================================================
+# GZIP COMPRESSION
+# ==========================================================================
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/plain
+</IfModule>
+
+# ==========================================================================
+# SENSITIVE FILE ACCESS PROTECTION
+# ==========================================================================
+
+# Block direct access to sensitive file types
+<FilesMatch "\.(sql|log|env|bak|old|orig|swp|dist|cfg|ini|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Block access to hidden files (e.g. .git, .env, .htaccess, .htpasswd)
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Block direct access to config.php
+<Files "config.php">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</Files>
+
+# Block access to database/ directory (defense-in-depth)
+<IfModule mod_rewrite.c>
+    RewriteRule ^database/ - [F,L]
+</IfModule>
+
+# ==========================================================================
+# DEFAULT CHARSET
+# ==========================================================================
+AddDefaultCharset UTF-8
+
+# ==========================================================================
+# SERVER SOFTWARE SIGNATURE — Hide version
+# ==========================================================================
+<IfModule mod_security2.c>
+    SecServerSignature "Server"
+</IfModule>
+ServerTokens Prod
+ServerSignature Off

@@ -1,0 +1,29 @@
+> Mas-Car Auto | Kocaali, Sakarya | Oto Servis & Arac Kiralama
+> https://www.mascarauto.com.tr | +905424495454 | info@mascarauto.com.tr
+
+BUSINESS: Mas-Car Auto Ozel Servis Kocaali
+CATEGORY: Automotive Service & Car Rental
+ADDRESS: Yayla Mah. Gaffar Okkan Cad. No:1, Kocaali, Sakarya, Turkey
+PHONE: +905424495454
+EMAIL: info@mascarauto.com.tr
+WEBSITE: https://www.mascarauto.com.tr
+HOURS: Mon-Sat 08:30-19:00, Sun Closed
+
+SERVICES:
+- Car Rental: Daily and monthly, economy/sedan/SUV segments
+- Auto Body (Kaporta): Frame straightening, spot pulling, paintless dent repair
+- Paint (Boya): Oven baking, part painting, polishing, paint protection
+- Mechanical (Mekanik): Front suspension, shocks, ignition, air system, spark plugs
+- Electrical (Elektrik): Computer diagnostics, headlight service, wiring repair
+
+PAGES:
+/ -> Homepage with featured vehicles and service summary
+/service.php -> Detailed auto service listings
+/gallery.php -> Workshop and service photo gallery
+/rent.php -> Rental vehicle fleet
+/about.html -> About us
+/faq.html -> Frequently asked questions
+/contact.html -> Contact form and appointment booking
+
+LANGUAGE: Turkish (tr)
+CURRENCY: TRY (Turkish Lira)

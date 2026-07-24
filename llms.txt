@@ -1,0 +1,29 @@
+# Mas-Car Auto Ozel Servis Kocaali
+> Kocaali, Sakarya'da profesyonel arac kiralama ve oto servis hizmetleri
+
+## Isletme Bilgileri
+- Ad: Mas-Car Auto Ozel Servis Kocaali
+- Web: https://www.mascarauto.com.tr
+- Telefon: +905424495454
+- E-posta: info@mascarauto.com.tr
+- Adres: Yayla Mah. Gaffar Okkan Cad. No:1, Kocaali / Sakarya
+- Calisma Saatleri: Pazartesi-Cumartesi 08:30-19:00, Pazar Kapali
+
+## Hizmetler
+### Arac Kiralama (Rent a Car)
+Ekonomik, sedan ve SUV segmentlerinde gunluk ve aylik arac kiralama hizmeti.
+
+### Oto Servis Hizmetleri
+1. Kaporta: Agir Sase Cektirme, Spot Cektirme, Boyasiz Gocuk Duzeltme
+2. Boya: Firin Oto Boya, Parca Boya, Pasta Cila, Boya Koruma
+3. Mekanik: On Takim, Amortisor, Devir, Atesleme, Hava Sistemi, Buji
+4. Elektrik: Bilgisayarli Ariza Tespiti, Far Bakimi, Tesisat Tamiri
+
+## Sayfalar
+- /: Ana sayfa, one cikan araclar ve hizmet ozeti
+- /service.php: Detayli oto servis hizmetleri
+- /gallery.php: Atolye ve servis galerisi
+- /rent.php: Kiralik arac filosu
+- /about.html: Hakkimizda
+- /faq.html: Sikca sorulan sorular
+- /contact.html: Iletisim ve randevu formu
